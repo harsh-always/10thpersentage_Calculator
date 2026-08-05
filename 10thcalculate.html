@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10th Percentage Calculator</title>
+    <style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    width:100%;
+    max-width:700px;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+h1{
+    text-align:center;
+    color:#333;
+}
+
+.subtitle{
+    text-align:center;
+    margin-bottom:25px;
+    color:#666;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:18px;
+}
+
+.input-box{
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    margin-bottom:8px;
+    font-weight:bold;
+    color:#444;
+}
+
+input{
+    padding:12px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    font-size:16px;
+}
+
+input:focus{
+    border-color:#4facfe;
+    outline:none;
+}
+
+button{
+    width:100%;
+    margin-top:25px;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#4facfe;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#008cff;
+}
+
+.result{
+    margin-top:25px;
+    text-align:center;
+    background:#f7f7f7;
+    padding:20px;
+    border-radius:15px;
+}
+
+.result h2{
+    margin:10px 0;
+    color:#222;
+}
+
+@media(max-width:600px){
+    .card{
+        padding:20px;
+    }
+
+    h1{
+        font-size:24px;
+    }
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>🎓 GSEB 10th Percentage Calculator</h1>
+        <p class="subtitle">Enter marks out of 100</p>
+
+        <div class="grid">
+
+            <div class="input-box">
+                <label>📘 Mathematics</label>
+                <input type="number" id="maths" min="0" max="100" placeholder="0-100">
+            </div>
+
+            <div class="input-box">
+                <label>📗 English</label>
+                <input type="number" id="english" min="0" max="100" placeholder="0-100">
+            </div>
+
+            <div class="input-box">
+                <label>📙 Hindi / Sanskrit</label>
+                <input type="number" id="hindi" min="0" max="100" placeholder="0-100">
+            </div>
+
+            <div class="input-box">
+                <label>🔬 Science</label>
+                <input type="number" id="science" min="0" max="100" placeholder="0-100">
+            </div>
+
+            <div class="input-box">
+                <label>🌍 Social Science</label>
+                <input type="number" id="social" min="0" max="100" placeholder="0-100">
+            </div>
+
+            <div class="input-box">
+                <label>📕 Gujarati</label>
+                <input type="number" id="gujarati" min="0" max="100" placeholder="0-100">
+            </div>
+
+        </div>
+
+        <button onclick="calculate()">Calculate Percentage</button>
+
+        <div class="result">
+            <h2 id="result">Result: --</h2>
+            <h2 id="total">Total: -- / 600</h2>
+            <h2 id="percent">Percentage: --%</h2>
+        </div>
+
+    </div>
+</div>
+
+
+<script> 
+function calculate(){
+
+    let subjects=[
+        "maths",
+        "english",
+        "hindi",
+        "science",
+        "social",
+        "gujarati"
+    ];
+
+    let total=0;
+    let failed=false;
+    let failedSubjects=[];
+
+    for(let id of subjects){
+
+        let mark=Number(document.getElementById(id).value);
+
+        if(isNaN(mark) || mark<0 || mark>100){
+            alert("Please enter valid marks between 0 and 100.");
+            return;
+        }
+
+        total += mark;
+
+        if(mark < 33){
+            failed = true;
+            failedSubjects.push(id.charAt(0).toUpperCase() + id.slice(1));
+        }
+    }
+
+    let percentage = (total / 600) * 100;
+
+    document.getElementById("total").innerHTML =
+        `Total: ${total} / 600`;
+
+    document.getElementById("percent").innerHTML =
+        `Percentage: ${percentage.toFixed(2)} %`;
+
+    const result = document.getElementById("result");
+
+    if(failed){
+        result.innerHTML = `❌ Result: FAIL<br>Failed in: ${failedSubjects.join(", ")}`;
+        result.style.color = "red";
+    }else{
+        result.innerHTML = "✅ Result: PASS";
+        result.style.color = "green";
+    }
+}
+
+</script>
+</body>
+</html>
+
